@@ -64,9 +64,18 @@
         var rawStatus = (params.get("status") || "").toLowerCase();
         var collection = (params.get("collection_status") || "").toLowerCase();
         var status = rawStatus || collection;
-        if (status === "approved") status = "success";
-        if (status !== "success" && status !== "pending" && status !== "failure") {
+        if (status === "approved" || status === "success") {
           status = "success";
+        } else if (
+          status === "failure" ||
+          status === "rejected" ||
+          status === "cancelled" ||
+          status === "canceled" ||
+          status === "charged_back"
+        ) {
+          status = "failure";
+        } else {
+          status = "pending";
         }
         var next = (params.get("next") || "").toLowerCase();
         if (next !== "fornecedores" && next !== "assinatura" && next !== "cursos/meus") next = "assinatura";
